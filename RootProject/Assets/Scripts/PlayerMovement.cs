@@ -4,11 +4,18 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float speed;
+    public Transform playerTransform;
+    public float acceleration;
+    public float airAcceleration;
+    public float maxSpeed;
     public float jumpForce;
     public bool isGrounded;
+    public bool onAir;
+    public LayerMask jumpLayer;
     private float moveHorizontal;
-    private float moveVertical;
+    public float raycastlenght;
+    public float timeToStop = 0.5f;
+    public float clock = 0;
     public Rigidbody playerRB;
     // Start is called before the first frame update
     private void Awake()
@@ -20,19 +27,53 @@ public class PlayerMovement : MonoBehaviour
         
     }
 
+
     // Update is called once per frame
     void Update()
     {
         move();
+        OnAir();
+    }
+    private void FixedUpdate()
+    {
+        Debug.DrawRay(transform.localPosition, Vector3.down * raycastlenght, Color.blue);
+        if (Input.GetKeyDown(KeyCode.Space))
+            jump();
     }
     private void move()
     {
+        
         moveHorizontal = Input.GetAxisRaw("Horizontal");
+        if(onAir == false)
+            playerRB.velocity += Vector3.right * acceleration * moveHorizontal * Time.deltaTime;
+        else if (onAir == true)
+            playerRB.velocity += Vector3.right * airAcceleration * moveHorizontal * Time.deltaTime;
 
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded == true)
+        playerRB.velocity = new Vector3(Mathf.Clamp(playerRB.velocity.x,-maxSpeed ,maxSpeed), playerRB.velocity.y, playerRB.velocity.z);
+        if (moveHorizontal == 0)
         {
-            playerRB.AddForce(Vector2.up * jumpForce * Time.fixedDeltaTime);
+            clock += Time.deltaTime * timeToStop;
+            clock = Mathf.Clamp01(clock);
+            playerRB.velocity = new Vector3(Mathf.Lerp(playerRB.velocity.x, 0, clock), playerRB.velocity.y, playerRB.velocity.z);
         }
-        playerRB.velocity += Vector2.right * speed * moveHorizontal * Time.deltaTime;
+        else
+            clock = 0;
     }
-}
+    private void jump()
+    {
+        if (Physics.Raycast(transform.localPosition, Vector3.down, raycastlenght, jumpLayer) )
+            isGrounded = true;
+        if (isGrounded == true)
+        {
+            playerRB.AddForce(Vector3.up * jumpForce * Time.fixedDeltaTime, ForceMode.Impulse);
+            isGrounded = false;
+        }
+    }
+    private void OnAir() 
+    {
+        if (Physics.Raycast(transform.localPosition, Vector3.down, raycastlenght, jumpLayer))
+            onAir = false;
+        else
+            onAir = true;
+    }
+}   
