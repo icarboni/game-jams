@@ -104,20 +104,20 @@ public class PlayerMechanics : MonoBehaviour
     private bool applyFallingDamage = true;
     // Velocidad mínima de caída a partir de la cual el player recibirá daño de caída
     [SerializeField]
-    private float minVelocityForFallDamage = 16f;
+    //7private float minVelocityForFallDamage = 16f;
     // Velocidad de caída a partir de la cual el player recibirá el máximo daño de caída
-    [SerializeField]
-    private float maxVelocityForFallDamage = 30f;
+    //[SerializeField]
+    //private float maxVelocityForFallDamage = 30f;
     // Daño que recibirá el player al caer por encima d ela velocidad mínima de daño por caída
-    [SerializeField]
-    private float fallDamageAtMinVelocity = 10f;
+    //[SerializeField]
+    //private float fallDamageAtMinVelocity = 10f;
     // Daño que recibirá el player al caer por encima de la velocidad máxima de daño por caída
-    [SerializeField]
-    private float fallDamageAtMaxVelocity = 50f;
+    //[SerializeField]
+    //private float fallDamageAtMaxVelocity = 50f;
     // Booleana para controlar si en el paso anterior el player estaba tocando el suelo
     private bool wasGrounded;
     // Variable donde almacenaremos la velocidad en Y del player antes de tocar el suelo tras caer
-    private float lastFallingVelocityY = 0f;
+    //private float lastFallingVelocityY = 0f;
 
     // -----Variables internas y de control--------
     // Variables para almacenar entradas y velocidad
@@ -183,8 +183,8 @@ public class PlayerMechanics : MonoBehaviour
     // Buffer input, cola que registrará cada input de ataque
     private Queue<string> inputsAttackQueue;
     // Tiempo en el que se borrará una entrada de la cola de ataque
-    [SerializeField]
-    private float deleteInputAttackTime = 0.25f;
+    //[SerializeField]
+    //private float deleteInputAttackTime = 0.25f;
     // Almacena el arma actual (0 es ninguna)
     [HideInInspector]
     public int actualWeapon = 0;
@@ -223,8 +223,8 @@ public class PlayerMechanics : MonoBehaviour
     // Referencias a componentes
     [HideInInspector]
     public Rigidbody body;
-    private PlayerHealth playerHealth;
-    public SceneController sceneController;
+    //private PlayerHealth playerHealth;
+    //public SceneController sceneController;
 
     // Action para cuando el player interaccione con un interaccionable
     public Action Interaction;
@@ -249,11 +249,11 @@ public class PlayerMechanics : MonoBehaviour
 
     #region EVENTS ###############
     private void OnEnable() {
-        playerHealth.OnDeath += PlayerDeath;
+        //playerHealth.OnDeath += PlayerDeath;
     }
 
     private void OnDisable() {
-        playerHealth.OnDeath -= PlayerDeath;
+        //playerHealth.OnDeath -= PlayerDeath;
     }
 
     void OnValidate()
@@ -270,7 +270,7 @@ public class PlayerMechanics : MonoBehaviour
     void Awake()
     {
         body = GetComponent<Rigidbody>();
-        playerHealth = GetComponent<PlayerHealth>();
+        //playerHealth = GetComponent<PlayerHealth>();
         currentStamina = maxStamina;
         inputsJumpQueue = new Queue<string>();
         inputsAttackQueue = new Queue<string>();
@@ -301,7 +301,7 @@ public class PlayerMechanics : MonoBehaviour
 
         if (applyFallingDamage) {
             // Comprobamos si hay daño por caída
-            CheckFallingDamage();
+            //CheckFallingDamage();
         }
 
         // Calculamos la nueva velocidad
@@ -364,25 +364,13 @@ public class PlayerMechanics : MonoBehaviour
         // Recogemos los inputs de movimiento de ejes X e Y, y clampeamos a magnitud 1 máximo
         if (canMove == true) {
             playerInput.x = Input.GetAxis("Horizontal");
-            playerInput.y = Input.GetAxis("Vertical");
+            //playerInput.y = Input.GetAxis("Vertical");
         } else {
             playerInput.x = 0;
             playerInput.y = 0;
         }
         playerInput = Vector2.ClampMagnitude(playerInput, 1f);
 
-        // Comprobamos si está corriendo
-        if (!aiming && !NoStamina) {
-            running = Input.GetButton("Fire3");
-        } else {
-            running = false;
-        }
-
-        // Si está apuntando recogemos el movimiento del mouse para la rotación
-        if (aiming) {
-            mouseInput.x = Input.GetAxis("Mouse X");
-            mouseInput.y = Input.GetAxis("Mouse Y");
-        }
 
         // Recogemos input jump y lo comparamos con el valor anterior, que si era true permanecerá true
         // hasta que lo pongamos explícitamente en false (esto es para prevenir que se ponga en false
@@ -397,7 +385,7 @@ public class PlayerMechanics : MonoBehaviour
         }
 
         // Definimos comportamiento de la escalada
-        if (!aiming && !NoStamina && canMove) {
+        /*if (!aiming && !NoStamina && canMove) {
             if (climbingModeAuto) {
                 // Modo automático siempre se escala cuando hay una pared
                 desiresClimbing = true;
@@ -411,8 +399,8 @@ public class PlayerMechanics : MonoBehaviour
             }
         } else {
             desiresClimbing = false;
-        }
-
+        }*/
+/*
         if (Input.GetButtonDown("Interact") && !aiming) {
             Interaction?.Invoke();
         }
@@ -439,7 +427,7 @@ public class PlayerMechanics : MonoBehaviour
             inputsAttackQueue.Enqueue("Attack");
             // Y programamos un tiempo para llamar al método que borrará de la cola esta entrada
             Invoke("DeleteAttackInputFromQueue", deleteInputAttackTime);
-        }
+        }*/
     }
 
     /// <summary>
@@ -486,7 +474,7 @@ public class PlayerMechanics : MonoBehaviour
     /// <summary>
     /// Chequea si una caída del player va a producirle daño al impactar con el suelo
     /// </summary>
-    private void CheckFallingDamage() {
+    /*private void CheckFallingDamage() {
         // Si está tocando suelo y en el paso anterior no lo tocaba es que ha caído e impactado el suelo
         if (OnGround && !wasGrounded) {
             // Aplicará el daño a partir de una velocidad mínima de caída
@@ -500,7 +488,7 @@ public class PlayerMechanics : MonoBehaviour
                 }
             }
         }
-    }
+    }*/
 
     /// <summary>
     /// Cálculo y ajuste de la velocidad
@@ -799,7 +787,7 @@ public class PlayerMechanics : MonoBehaviour
         // Actualizo antes de avanzar un paso si el player está tocando el suelo
         wasGrounded = OnGround;
         // Guardo la velocidad que tiene antes de avanzar al paso siguiente
-        lastFallingVelocityY = Mathf.Abs(velocity.y);
+        //lastFallingVelocityY = Mathf.Abs(velocity.y);
         // Reseteamos contador de los puntos de contacto
         groundContactCount = 0;
         steepContactCount = 0;
@@ -1007,8 +995,8 @@ public class PlayerMechanics : MonoBehaviour
         Invoke("WakeUp", 4f);
     }
 
-    void WakeUp() {
+    /*void WakeUp() {
         sceneController.ChangeScene("Room");
-    }
+    }*/
     #endregion
 }
