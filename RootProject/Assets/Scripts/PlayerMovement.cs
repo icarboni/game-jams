@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     public float acceleration;
     public float airAcceleration;
     public float maxSpeed;
+    public float maxSpeedOnAir;
     public float jumpForce;
     public bool isGrounded;
     public bool onAir;
@@ -16,7 +17,10 @@ public class PlayerMovement : MonoBehaviour
     public float raycastlenght;
     public float timeToStop = 0.5f;
     public float clock = 0;
+    public float clockAir = 0;
     public Rigidbody playerRB;
+
+    private const float moveAirTime = 1.5f;
     // Start is called before the first frame update
     private void Awake()
     {
@@ -44,10 +48,17 @@ public class PlayerMovement : MonoBehaviour
     {
         
         moveHorizontal = Input.GetAxisRaw("Horizontal");
-        if(onAir == false)
+        if(onAir == false) 
+        { 
             playerRB.velocity += Vector3.right * acceleration * moveHorizontal * Time.deltaTime;
+            playerRB.velocity = new Vector3(Mathf.Clamp(playerRB.velocity.x, -maxSpeed, maxSpeed), playerRB.velocity.y, playerRB.velocity.z);
+        }
         else if (onAir == true)
+        {
             playerRB.velocity += Vector3.right * airAcceleration * moveHorizontal * Time.deltaTime;
+            if(clockAir >= moveAirTime)
+            playerRB.velocity = new Vector3(Mathf.Clamp(playerRB.velocity.x, -maxSpeedOnAir, maxSpeedOnAir), playerRB.velocity.y, playerRB.velocity.z);
+        }
 
         playerRB.velocity = new Vector3(Mathf.Clamp(playerRB.velocity.x,-maxSpeed ,maxSpeed), playerRB.velocity.y, playerRB.velocity.z);
         if (moveHorizontal == 0)
@@ -58,6 +69,10 @@ public class PlayerMovement : MonoBehaviour
         }
         else
             clock = 0;
+        if (moveHorizontal > 0)
+            playerRB.rotation = Quaternion.Euler(0,0,0);
+        if (moveHorizontal < 0)
+            playerRB.rotation = Quaternion.Euler(0, 180, 0);
     }
     private void jump()
     {
@@ -72,8 +87,14 @@ public class PlayerMovement : MonoBehaviour
     private void OnAir() 
     {
         if (Physics.Raycast(transform.localPosition, Vector3.down, raycastlenght, jumpLayer))
+        {
             onAir = false;
+            clockAir = 0;
+        }
         else
+        { 
             onAir = true;
+            clockAir += Time.deltaTime;
+        }
     }
 }   
