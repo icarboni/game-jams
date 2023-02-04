@@ -9,14 +9,14 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private GameObject _player = null;
-
-    private float pollutionResistence = 0.0f;
+    [SerializeField]
+    public float playerHealth = 0.0f;
 
     private Transform _currentSpawnpoint = null;
 
     private void Awake()
     {
-        if(_instance == null)
+        if (_instance == null)
         {
             _instance = this;
             DontDestroyOnLoad(gameObject);
@@ -26,32 +26,6 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
-
-
-
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-     
-
-    public void PollutionResistence()
-    {
-        if(pollutionResistence == 0)
-        {
-            RespawnPlayer();
-        }
-    }
-
 
     private void RespawnPlayer()
     {
@@ -74,4 +48,8 @@ public class GameManager : MonoBehaviour
         _currentSpawnpoint = newSpawnpoint;
     }
 
+    public void EventDie()
+    {
+        RespawnPlayer();
+    }
 }
