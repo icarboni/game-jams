@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     public float timeToStop = 0.5f;
     public float clock = 0;
     public float clockAir = 0;
+    public float maxFallSpeed = 7;
     public Rigidbody playerRB;
 
     private const float moveAirTime = 1.5f;
@@ -56,7 +57,8 @@ public class PlayerMovement : MonoBehaviour
         else if (onAir == true)
         {
             playerRB.velocity += Vector3.right * airAcceleration * moveHorizontal * Time.deltaTime;
-            if(clockAir >= moveAirTime)
+            playerRB.velocity = new Vector3(playerRB.velocity.x, Mathf.Clamp(playerRB.velocity.y, -maxFallSpeed, maxFallSpeed), playerRB.velocity.z);
+            if (clockAir >= moveAirTime)
             playerRB.velocity = new Vector3(Mathf.Clamp(playerRB.velocity.x, -maxSpeedOnAir, maxSpeedOnAir), playerRB.velocity.y, playerRB.velocity.z);
         }
 

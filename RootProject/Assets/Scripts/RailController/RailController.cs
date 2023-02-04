@@ -1,0 +1,56 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RailController : MonoBehaviour
+{
+    public RailController rail;
+    public RailController[] nextRail;
+    public List<Transform> railsPoints;
+    public Transform pTransform;
+    public GameObject[] pObject;
+    public int count = 0;
+    public float speed = 5;
+    public bool canDecide = false;
+    public GameObject buttoms;
+    void Start()
+    {
+        count = 0;
+        rail = this;
+        pObject[0].SetActive(false);
+        pObject[1].SetActive(true);
+        pTransform.GetComponent<PlayerMovement>().enabled = false;
+        pTransform.GetComponent<Rigidbody>().isKinematic = true;
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        var step = speed * Time.deltaTime;
+        pTransform.position = Vector3.MoveTowards(pTransform.position, railsPoints[count].position, step);
+        if (Vector3.Distance(pTransform.position, railsPoints[count].position) < 0.3f && count != railsPoints.Count)
+            count++;
+        if (count == railsPoints.Count && canDecide == false)
+        {
+            pTransform.GetComponent<PlayerMovement>().enabled = true;
+            pTransform.GetComponent<Rigidbody>().isKinematic = false;
+            pObject[1].SetActive(false);
+            pObject[0].SetActive(true);
+            rail.enabled = false;
+        }
+        if (count == railsPoints.Count - 1 && canDecide == true)
+        {
+            buttoms.SetActive(true);
+        }
+        if (count == railsPoints.Count && canDecide == true)
+            rail.enabled = false;
+    }
+
+    public void ActiveButtons(int _index) 
+    {
+        nextRail[_index].enabled = true;
+        buttoms.SetActive(false);
+    }
+
+}
