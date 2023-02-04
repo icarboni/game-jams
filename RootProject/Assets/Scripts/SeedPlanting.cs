@@ -4,8 +4,10 @@ using UnityEngine;
 
 public class SeedPlanting : MonoBehaviour
 {
-    public Transform seed;
+    public GameObject hole;
     public bool inside;
+    public GameObject seed;
+    public GameObject seedPosition;
     // Start is called before the first frame update
     void Start()
     {
@@ -18,11 +20,7 @@ public class SeedPlanting : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E) && inside)
         {
             Debug.Log("E");
-            float x = Input.GetAxis("Horizontal");
-            float z = Input.GetAxis("Vertical");
-            Vector3 movement = new Vector3(x, 0, z);
-            seed.Translate(movement * Time.deltaTime);
-
+            createSeed();
         }
     }
 
@@ -39,5 +37,15 @@ public class SeedPlanting : MonoBehaviour
         {
             inside = false;
         }
+    }
+
+    private void createSeed()
+    {
+        float x = seedPosition.transform.position.x;
+        float y = seedPosition.transform.position.y;
+        float z = seedPosition.transform.position.z;
+        GameObject seed_rigid = Instantiate(seed, new Vector3(x, y, z), seedPosition.transform.rotation);
+        seed.transform.position = hole.transform.position;
+
     }
 }
