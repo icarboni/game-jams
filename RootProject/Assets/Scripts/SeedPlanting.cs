@@ -4,22 +4,39 @@ using UnityEngine;
 
 public class SeedPlanting : MonoBehaviour
 {
-    public GameObject hole;
+    public Transform hole;
     public bool inside;
-    public GameObject seed;
-    public GameObject seedPosition;
-    // Start is called before the first frame update
-    void Start()
+    public GameObject seedPrefab;
+    public Transform seedPosition;
+    private float starTime;
+    private float journeyLength;
+
+    private GameObject seed;
+
+    [SerializeField]
+    public float speed = 1.0f;
+
+    private void Start()
     {
-        
+        starTime = Time.time;
+
+        journeyLength = Vector3.Distance(seedPosition.position, hole.position   );
     }
 
     // Update is called once per frame
     void Update()
     {
+        float distCovered = (Time.time - starTime) * speed;
+
+        float fractionOfJournery = distCovered / journeyLength;
+
+        if(seed != null)
+        {
+            seed.transform.position = Vector3.Lerp(seedPosition.position, hole.position, fractionOfJournery);
+        }
+
         if (Input.GetKeyDown(KeyCode.E) && inside)
         {
-            Debug.Log("E");
             createSeed();
         }
     }
@@ -41,11 +58,8 @@ public class SeedPlanting : MonoBehaviour
 
     private void createSeed()
     {
-        float x = seedPosition.transform.position.x;
-        float y = seedPosition.transform.position.y;
-        float z = seedPosition.transform.position.z;
-        GameObject seed_rigid = Instantiate(seed, new Vector3(x, y, z), seedPosition.transform.rotation);
-        seed.transform.position = hole.transform.position;
 
+        seed = Instantiate(seedPrefab, seedPosition.position, seedPosition.rotation);
+        Transform seed_rigid = seedPosition;
     }
 }
