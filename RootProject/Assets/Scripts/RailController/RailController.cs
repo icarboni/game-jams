@@ -10,6 +10,7 @@ public class RailController : MonoBehaviour
     public Transform pTransform;
     public GameObject[] pObject;
     public int count = 0;
+    public int principalRoot = 0;
     public float speed = 5;
     public bool canDecide = false;
     public GameObject buttoms;
@@ -39,18 +40,30 @@ public class RailController : MonoBehaviour
             pObject[0].SetActive(true);
             rail.enabled = false;
         }
-        if (count == railsPoints.Count - 1 && canDecide == true)
+        if (count == railsPoints.Count - 2 && canDecide == true)
         {
             buttoms.SetActive(true);
+            if(buttoms.activeInHierarchy == true) 
+            {
+                if ((int)Input.GetAxisRaw("Horizontal") > 0)
+                    ActiveButtons(0);
+                if ((int)Input.GetAxisRaw("Horizontal") < 0)
+                    ActiveButtons(1);
+            }
         }
-        if (count == railsPoints.Count && canDecide == true)
+        if (count == railsPoints.Count && canDecide == true) 
+        {
+            nextRail[principalRoot].enabled = true;
             rail.enabled = false;
+        }
     }
 
     public void ActiveButtons(int _index) 
     {
         nextRail[_index].enabled = true;
+        rail.enabled = false;
         buttoms.SetActive(false);
     }
+    
 
 }
