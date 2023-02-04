@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 public class GearRotation : MonoBehaviour
 {
-    float rotationsPerMinute = 6.0f;
+    float rotationsPerMinute = 4.0f;
     // Start is called before the first frame update
     void Start()
     {
