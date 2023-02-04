@@ -11,6 +11,7 @@ public class MenuManager : MonoBehaviour
     public void StartGame()
     {
         SceneManager.LoadScene(gameStartScene);
+        GameManager.Instance.dead = false;
     }
 
     public void QuitGame()

@@ -7,11 +7,10 @@ public class GameManager : MonoBehaviour
 {
     private static GameManager _instance = null;
     public static GameManager Instance => _instance;
-    public GameObject fadeEffect;
+    //public GameObject fadeEffect;
     public GameObject deathScreen;
     public PlayerHealth healthScript;
     public bool dead;
-    public GameObject buttons;
     public int deathScene;
     public int gameScene;
 
@@ -64,9 +63,9 @@ public class GameManager : MonoBehaviour
     private IEnumerator EventDie()
     {
         deathScreen.SetActive(true);
-        fadeEffect.SetActive(true);
+        //fadeEffect.SetActive(true);
         yield return new WaitForSeconds(2.1f);
-        SceneManager.LoadScene(deathScene);
+        //SceneManager.LoadScene(deathScene);
     }
 
     public void Update()
@@ -83,14 +82,10 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("restart");
         RespawnPlayer();
-        fadeEffect.SetActive(false);
+        //fadeEffect.SetActive(false);
         SceneManager.LoadScene(gameScene);
     }
 
-    public void MainMenu()
-    {
-        Debug.Log("menu");
-    }
-
+    public void ChangeScene(int _id) => SceneManager.LoadScene(_id);
 
 }
