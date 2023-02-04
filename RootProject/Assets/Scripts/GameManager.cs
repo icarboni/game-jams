@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private GameObject _player = null;
 
-    private float life = 5;
+    private float pollutionResistence = 0.0f;
 
     private Transform _currentSpawnpoint = null;
 
@@ -44,9 +44,9 @@ public class GameManager : MonoBehaviour
     }
      
 
-    public void RemoveLife()
+    public void PollutionResistence()
     {
-        if(life == 0)
+        if(pollutionResistence == 0)
         {
             RespawnPlayer();
         }
