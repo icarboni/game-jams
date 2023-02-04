@@ -14,12 +14,17 @@ public class RailController : MonoBehaviour
     public float speed = 5;
     public bool canDecide = false;
     public GameObject buttoms;
+    private void Awake()
+    {
+        
+    }
     void Start()
     {
         count = 0;
         rail = this;
         pObject[0].SetActive(false);
         pObject[1].SetActive(true);
+        Camera.main.GetComponent<CameraController>().offSet = new Vector3(0, -2, -10);
         pTransform.GetComponent<PlayerMovement>().enabled = false;
         pTransform.GetComponent<Rigidbody>().isKinematic = true;
 
@@ -36,6 +41,7 @@ public class RailController : MonoBehaviour
         {
             pTransform.GetComponent<PlayerMovement>().enabled = true;
             pTransform.GetComponent<Rigidbody>().isKinematic = false;
+            Camera.main.GetComponent<CameraController>().offSet = new Vector3(0, 2, -10);
             pObject[1].SetActive(false);
             pObject[0].SetActive(true);
             rail.enabled = false;
@@ -54,6 +60,7 @@ public class RailController : MonoBehaviour
         if (count == railsPoints.Count && canDecide == true) 
         {
             nextRail[principalRoot].enabled = true;
+            buttoms.SetActive(false);
             rail.enabled = false;
         }
     }
