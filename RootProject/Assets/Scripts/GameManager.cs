@@ -1,18 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     private static GameManager _instance = null;
     public static GameManager Instance => _instance;
+    public GameObject fadeEffect;
+    public GameObject deathScreen;
+    public PlayerHealth healthScript;
+    public bool dead;
+    public GameObject buttons;
+    public int deathScene;
+    public int gameScene;
 
     [SerializeField]
     private GameObject _player = null;
-    [SerializeField]
-    public float playerHealth = 0.0f;
 
     private Transform _currentSpawnpoint = null;
+
+    private void Start()
+    {
+        healthScript = _player.GetComponent<PlayerHealth>();
+        dead = false;
+    }
 
     private void Awake()
     {
@@ -29,6 +41,7 @@ public class GameManager : MonoBehaviour
 
     private void RespawnPlayer()
     {
+        dead = false;
         CharacterController charController = _player.GetComponent<CharacterController>();
 
         if(charController != null)
@@ -48,8 +61,36 @@ public class GameManager : MonoBehaviour
         _currentSpawnpoint = newSpawnpoint;
     }
 
-    public void EventDie()
+    private IEnumerator EventDie()
     {
-        RespawnPlayer();
+        deathScreen.SetActive(true);
+        fadeEffect.SetActive(true);
+        yield return new WaitForSeconds(2.1f);
+        SceneManager.LoadScene(deathScene);
     }
+
+    public void Update()
+    {
+        if (healthScript.currentHealth <= 0 && !dead)
+        {
+            dead = true;
+            StartCoroutine(EventDie());
+
+        }
+    }
+
+    public void Restart()
+    {
+        Debug.Log("restart");
+        RespawnPlayer();
+        fadeEffect.SetActive(false);
+        SceneManager.LoadScene(gameScene);
+    }
+
+    public void MainMenu()
+    {
+        Debug.Log("menu");
+    }
+
+
 }
