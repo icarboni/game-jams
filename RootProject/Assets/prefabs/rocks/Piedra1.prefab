@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 5298253306091751715}
   - component: {fileID: 9090787264978241158}
   - component: {fileID: 6470548499048739404}
+  - component: {fileID: 3213585531742465475}
   m_Layer: 0
   m_Name: Piedra1
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -83,3 +84,16 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &3213585531742465475
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4813501256994853785}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 9.155103, y: 2.229406, z: 8.296253}
+  m_Center: {x: 3.4223964, y: 0.27002716, z: 0.0000030994418}

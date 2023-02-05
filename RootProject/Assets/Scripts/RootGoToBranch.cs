@@ -48,10 +48,11 @@ public class RootGoToBranch : MonoBehaviour
         {
             playerRenderer.enabled = false;
         }
-        if (insideRoot == false)
-        {
-            playerRenderer.enabled = true;
-        }
+        
+        //if (insideRoot == false)
+        //{
+            //playerRenderer.enabled = true;
+        //}
     }
         
     private void OnTriggerEnter(Collider other)
