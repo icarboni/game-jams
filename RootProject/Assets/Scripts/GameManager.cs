@@ -8,8 +8,8 @@ public class GameManager : MonoBehaviour
     private static GameManager _instance = null;
     public static GameManager Instance => _instance;
     //public GameObject fadeEffect;
-    public GameObject deathScreen;
-    public PlayerHealth healthScript;
+    //public GameObject deathScreen;
+    //public PlayerHealth healthScript;
     public bool dead;
     public int deathScene;
     public int gameScene;
@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        healthScript = _player.GetComponent<PlayerHealth>();
+        //healthScript = _player.GetComponent<PlayerHealth>();
         dead = false;
     }
 
@@ -60,6 +60,7 @@ public class GameManager : MonoBehaviour
         _currentSpawnpoint = newSpawnpoint;
     }
 
+    /*
     private IEnumerator EventDie()
     {
         deathScreen.SetActive(true);
@@ -85,6 +86,7 @@ public class GameManager : MonoBehaviour
         //fadeEffect.SetActive(false);
         SceneManager.LoadScene(gameScene);
     }
+    */
 
     public void ChangeScene(int _id) => SceneManager.LoadScene(_id);
 

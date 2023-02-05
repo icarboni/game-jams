@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0.18035254, g: 0.22578925, b: 0.30702662, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -214,56 +214,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d81b3d6de543a34bbdab3654713b73e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &58454169
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 58454171}
-  - component: {fileID: 58454170}
-  m_Layer: 0
-  m_Name: GameManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &58454170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 58454169}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 629f5f2775ea74de09d5d24f87640d15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  deathScreen: {fileID: 1186304612}
-  healthScript: {fileID: 1448802247}
-  dead: 0
-  deathScene: 2
-  gameScene: 0
-  _player: {fileID: 440566823}
---- !u!4 &58454171
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 58454169}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.12970358, y: 0.38386357, z: 0.060204536}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 10
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &83255482
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -924,11 +874,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &440566823 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7824597957826081364, guid: c4afdc723406b074ba8789d0ea91a7e0, type: 3}
-  m_PrefabInstance: {fileID: 7824597956511827346}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &455762906 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -516098083770646512, guid: 05935b34353e2fd4ca2d3b2cd8614c79, type: 3}
@@ -1417,7 +1362,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: Main Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2568,7 +2513,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: Start Again
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2763,7 +2708,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7824597957826081365, guid: c4afdc723406b074ba8789d0ea91a7e0, type: 3}
   m_PrefabInstance: {fileID: 7824597956511827346}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 440566823}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04b2ca8096899a648a64e8efe765789b, type: 3}
@@ -2786,8 +2731,9 @@ GameObject:
   - component: {fileID: 1495000867}
   - component: {fileID: 1495000866}
   - component: {fileID: 1495000865}
+  - component: {fileID: 1495000868}
   m_Layer: 5
-  m_Name: Button
+  m_Name: MainMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2858,8 +2804,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 58454170}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+      - m_Target: {fileID: 1495000868}
+        m_TargetAssemblyTypeName: buttonsActions, Assembly-CSharp
         m_MethodName: ChangeScene
         m_Mode: 3
         m_Arguments:
@@ -2908,6 +2854,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495000863}
   m_CullTransparentMesh: 1
+--- !u!114 &1495000868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1495000863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12196aac715444fbdb90d9917a2daf24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeEffect: {fileID: 0}
+  deathScreen: {fileID: 0}
+  buttons: {fileID: 0}
 --- !u!1 &1555769187
 GameObject:
   m_ObjectHideFlags: 0
@@ -3520,8 +3481,9 @@ GameObject:
   - component: {fileID: 1796159611}
   - component: {fileID: 1796159610}
   - component: {fileID: 1796159609}
+  - component: {fileID: 1796159612}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: StartAgain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3592,14 +3554,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 58454170}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: Restart
-        m_Mode: 1
+      - m_Target: {fileID: 1796159612}
+        m_TargetAssemblyTypeName: buttonsActions, Assembly-CSharp
+        m_MethodName: ChangeScene
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -3642,6 +3604,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1796159607}
   m_CullTransparentMesh: 1
+--- !u!114 &1796159612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796159607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12196aac715444fbdb90d9917a2daf24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fadeEffect: {fileID: 0}
+  deathScreen: {fileID: 0}
+  buttons: {fileID: 0}
 --- !u!1 &1819107743 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 05935b34353e2fd4ca2d3b2cd8614c79, type: 3}
@@ -3884,6 +3861,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7824597957826081365, guid: c4afdc723406b074ba8789d0ea91a7e0, type: 3}
+      propertyPath: DeathPanel
+      value: 
+      objectReference: {fileID: 1186304612}
     - target: {fileID: 7824597957826081365, guid: c4afdc723406b074ba8789d0ea91a7e0, type: 3}
       propertyPath: mainHealthBar
       value: 
