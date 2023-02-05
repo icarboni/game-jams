@@ -15,7 +15,7 @@ public class JoinController : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        Invoke("inside", 5f);
+        inside();
     }
 
     private void OnTriggerEnter(Collider other)
