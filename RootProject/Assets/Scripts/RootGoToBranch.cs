@@ -36,12 +36,12 @@ public class RootGoToBranch : MonoBehaviour
         if (seed != null)
         {
             seed.transform.position = Vector3.Lerp(seedPosition.position, hole.position, fractionOfJournery);
-            insideRoot = true; 
         }
 
         if (Input.GetKeyDown(KeyCode.E) && inside)
         {
             createSeed();
+            insideRoot = true;
         }
 
         if(insideRoot == true)
