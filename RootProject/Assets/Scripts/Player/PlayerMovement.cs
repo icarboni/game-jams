@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    RaycastHit hit;
     public Transform playerTransform;
     public float acceleration;
     public float airAcceleration;
@@ -32,6 +33,16 @@ public class PlayerMovement : MonoBehaviour
     {
         
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Ground"))
+            isGrounded = true;
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Ground"))
+            isGrounded = false;
+    }
 
 
     // Update is called once per frame
@@ -44,8 +55,7 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Debug.DrawRay(transform.localPosition, Vector3.down * raycastlenght, Color.blue);
-        if (Input.GetKeyDown(KeyCode.Space))
-            jump();
+        jump();
     }
     private void move()
     {
@@ -80,12 +90,11 @@ public class PlayerMovement : MonoBehaviour
     }
     private void jump()
     {
-        if (Physics.Raycast(transform.localPosition, Vector3.down, raycastlenght, jumpLayer) )
-            isGrounded = true;
-        if (isGrounded == true)
+        Debug.DrawRay(transform.position, Vector3.down * raycastlenght);
+
+        if (isGrounded == true && Input.GetAxisRaw("Jump") == 1)
         {
             playerRB.AddForce(Vector3.up * jumpForce * Time.fixedDeltaTime, ForceMode.Impulse);
-            anim.SetTrigger("Jump");
             isGrounded = false;
         }
     }
@@ -106,5 +115,6 @@ public class PlayerMovement : MonoBehaviour
     {
         anim.SetFloat("Speed", playerRB.velocity.magnitude);
         anim.SetBool("TouchFloor", onAir);
+        anim.SetBool("Grounded", isGrounded);
     }
 }   
