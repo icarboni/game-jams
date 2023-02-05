@@ -15,12 +15,18 @@ public class SeedPlanting : MonoBehaviour
 
     [SerializeField]
     public float speed = 1.0f;
+    [SerializeField]
+    private GameObject plant;
+
+    private Vector3 scale;
 
     private void Start()
     {
         starTime = Time.time;
 
-        journeyLength = Vector3.Distance(seedPosition.position, hole.position   );
+        journeyLength = Vector3.Distance(seedPosition.position, hole.position);
+
+        scale = new Vector3(1, 1, 1);
     }
 
     // Update is called once per frame
@@ -33,6 +39,7 @@ public class SeedPlanting : MonoBehaviour
         if(seed != null)
         {
             seed.transform.position = Vector3.Lerp(seedPosition.position, hole.position, fractionOfJournery);
+            plant.transform.localScale = scale;
         }
 
         if (Input.GetKeyDown(KeyCode.E) && inside)
