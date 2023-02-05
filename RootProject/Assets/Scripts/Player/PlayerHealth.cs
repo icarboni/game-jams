@@ -19,6 +19,7 @@ public class PlayerHealth : MonoBehaviour{
 
     private bool deadPlayer = false;
     public Action OnDeath;
+    public Animator anim;
     #endregion
 
     #region EVENTS
@@ -99,6 +100,7 @@ public class PlayerHealth : MonoBehaviour{
 
     void Death() {
         deadPlayer = true;
+        anim.SetBool("isdead", deadPlayer);
         OnDeath?.Invoke();
     }
 

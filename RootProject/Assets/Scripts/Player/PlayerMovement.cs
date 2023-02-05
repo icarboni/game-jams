@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     public float clockAir = 0;
     public float maxFallSpeed = 7;
     public Rigidbody playerRB;
+    public Animator anim;
 
     private const float moveAirTime = 1.5f;
     // Start is called before the first frame update
@@ -38,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
     {
         move();
         OnAir();
+        Anims();
     }
     private void FixedUpdate()
     {
@@ -83,6 +85,7 @@ public class PlayerMovement : MonoBehaviour
         if (isGrounded == true)
         {
             playerRB.AddForce(Vector3.up * jumpForce * Time.fixedDeltaTime, ForceMode.Impulse);
+            anim.SetTrigger("Jump");
             isGrounded = false;
         }
     }
@@ -98,5 +101,10 @@ public class PlayerMovement : MonoBehaviour
             onAir = true;
             clockAir += Time.deltaTime;
         }
+    }
+    private void Anims()
+    {
+        anim.SetFloat("Speed", playerRB.velocity.magnitude);
+        anim.SetBool("TouchFloor", onAir);
     }
 }   
