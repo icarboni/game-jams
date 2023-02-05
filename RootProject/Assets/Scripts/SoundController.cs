@@ -18,7 +18,6 @@ public class SoundController : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("dentro");
             audioSource.PlayOneShot(sonido);
         }
     }
@@ -27,7 +26,6 @@ public class SoundController : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("fuera");
             Destroy(audioSource);
         }
     }
