@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 99844438320ca4721a86d3ba2f289e28
+guid: 8ecf9c8374e07420c8fca4e79acb275b
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
@@ -7,8 +7,8 @@ ModelImporter:
   materials:
     materialImportMode: 2
     materialName: 0
-    materialSearch: 0
-    materialLocation: 0
+    materialSearch: 1
+    materialLocation: 1
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0

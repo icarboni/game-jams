@@ -1,14 +1,9 @@
 fileFormatVersion: 2
-guid: c121cb2787beb4be5819930146a1de14
+guid: 2f75003b1335c4fd6974c6c5ed812e93
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Nube
-    second: {fileID: 2100000, guid: 7f368ab3db4d64f60b2216035b675ddf, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
