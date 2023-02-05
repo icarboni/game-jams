@@ -135,7 +135,6 @@ GameObject:
   - component: {fileID: 469406084}
   - component: {fileID: 469406083}
   - component: {fileID: 469406082}
-  - component: {fileID: 469406085}
   m_Layer: 5
   m_Name: MainMenu
   m_TagString: Untagged
@@ -208,7 +207,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 469406085}
+      - m_Target: {fileID: 1996670885}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: MainMenu
         m_Mode: 1
@@ -258,26 +257,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 469406080}
   m_CullTransparentMesh: 1
---- !u!114 &469406085
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 469406080}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 629f5f2775ea74de09d5d24f87640d15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeEffect: {fileID: 0}
-  deathScreen: {fileID: 0}
-  healthScript: {fileID: 0}
-  dead: 0
-  buttons: {fileID: 0}
-  deathScene: 0
-  gameScene: 0
-  _player: {fileID: 0}
 --- !u!1 &891068823
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,7 +337,6 @@ GameObject:
   - component: {fileID: 921878970}
   - component: {fileID: 921878969}
   - component: {fileID: 921878968}
-  - component: {fileID: 921878971}
   m_Layer: 5
   m_Name: Restart
   m_TagString: Untagged
@@ -431,7 +409,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 921878971}
+      - m_Target: {fileID: 1996670885}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: Restart
         m_Mode: 1
@@ -481,26 +459,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921878966}
   m_CullTransparentMesh: 1
---- !u!114 &921878971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 921878966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 629f5f2775ea74de09d5d24f87640d15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeEffect: {fileID: 0}
-  deathScreen: {fileID: 0}
-  healthScript: {fileID: 0}
-  dead: 0
-  buttons: {fileID: 0}
-  deathScene: 0
-  gameScene: 0
-  _player: {fileID: 0}
 --- !u!1 &1019573658
 GameObject:
   m_ObjectHideFlags: 0
