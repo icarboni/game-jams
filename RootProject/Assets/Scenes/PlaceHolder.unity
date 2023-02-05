@@ -2300,7 +2300,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e82823e66235db546ba0d31b4fb016e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rail: {fileID: 0}
+  rail: {fileID: 1076386093}
   nextRail:
   - {fileID: 1379362069}
   - {fileID: 1967547473}
@@ -2382,7 +2382,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0, z: -0.53}
 --- !u!1 &1186304612
 GameObject:
   m_ObjectHideFlags: 0
@@ -4509,11 +4509,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7824597957826081370, guid: c4afdc723406b074ba8789d0ea91a7e0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 24.6
+      value: 2.71
       objectReference: {fileID: 0}
     - target: {fileID: 7824597957826081370, guid: c4afdc723406b074ba8789d0ea91a7e0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -9.16
       objectReference: {fileID: 0}
     - target: {fileID: 7824597957826081370, guid: c4afdc723406b074ba8789d0ea91a7e0, type: 3}
       propertyPath: m_LocalPosition.z
