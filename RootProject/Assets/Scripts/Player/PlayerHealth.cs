@@ -19,8 +19,8 @@ public class PlayerHealth : MonoBehaviour{
 
     private bool deadPlayer = false;
     public Action OnDeath;
-    public GameObject DeathPanel;
-    private Animation fadeIn;
+    public GameObject Panels;
+    private Animator fadeIn;
 
     #endregion
 
@@ -31,7 +31,7 @@ public class PlayerHealth : MonoBehaviour{
         // Se establece la salud al inicio del juego
         currentHealth = maxHealth;
 
-        fadeIn = DeathPanel.GetComponent<Animation>();
+        fadeIn = Panels.GetComponent<Animator>();
     }
 
     #endregion
@@ -105,8 +105,7 @@ public class PlayerHealth : MonoBehaviour{
     void Death() {
         deadPlayer = true;
         //OnDeath?.Invoke();
-        DeathPanel.SetActive(true);
-        fadeIn.Play();
+        fadeIn.SetTrigger("FadeIn");
 
     }
 
