@@ -33,6 +33,11 @@ public class PlayerMovement : MonoBehaviour
     {
         
     }
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.CompareTag("Ground"))
+            isGrounded = true;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Ground"))
