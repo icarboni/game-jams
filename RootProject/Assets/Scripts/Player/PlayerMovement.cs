@@ -99,6 +99,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (isGrounded == true && Input.GetAxisRaw("Jump") == 1)
         {
+            playerRB.velocity = new Vector3(playerRB.velocity.x, 0, playerRB.velocity.z);
             playerRB.AddForce(Vector3.up * jumpForce * Time.fixedDeltaTime, ForceMode.Impulse);
             isGrounded = false;
         }

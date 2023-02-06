@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 public class GearRotation : MonoBehaviour
 {
-    float rotationsPerMinute = 4.0f;
+    public float rotationsPerMinute = 4.0f;
     // Start is called before the first frame update
     void Start()
     {
@@ -15,6 +15,6 @@ public class GearRotation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.Rotate(0, 6.0f * rotationsPerMinute * Time.deltaTime, 0);
+        transform.localRotation *= Quaternion.Euler(0, 0 , Time.deltaTime * rotationsPerMinute);
     }
 }
