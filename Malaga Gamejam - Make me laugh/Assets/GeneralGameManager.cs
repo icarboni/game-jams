@@ -17,7 +17,6 @@ public class GeneralGameManager : MonoBehaviour
 
 
 
-    // Start is called before the first frame update
     void Start()
     {
         instance = this;
@@ -30,7 +29,6 @@ public class GeneralGameManager : MonoBehaviour
 
     }
 
-    // Update is called once per frame
     void Update()
     {
         
