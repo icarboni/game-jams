@@ -1,12 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Wand : MonoBehaviour
 {
+    public List<MagicProjectile> magicProjectiles = new List<MagicProjectile>();
+    public Transform BulletInstanationLocation;
     private GameObject player;
     private CharacterController characterController;
     private PlayerMovementStates movementStates;
+
+    private bool canFire = true;
+
     private void Awake()
     {
         player = transform.root.gameObject;
@@ -44,8 +50,24 @@ public class Wand : MonoBehaviour
         }
     }
 
-    public void OnFire()
+    public void OnFire(InputAction.CallbackContext context)
     {
+        if (context.ReadValue<float>() > 0.5F && canFire)
+        {
+            StartCoroutine(FireCoroutine());
+        }
+    }
+
+    private IEnumerator FireCoroutine()
+    {
+        canFire = false; 
+
         Debug.Log("Fire!");
+        magicProjectiles[0].Shoot(-transform.up, BulletInstanationLocation.position);
+
+        yield return new WaitForSeconds(0.5f); 
+
+        canFire = true; 
     }
 }
+
