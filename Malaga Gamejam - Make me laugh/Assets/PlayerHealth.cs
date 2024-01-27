@@ -36,7 +36,7 @@ public class PlayerHealth : MonoBehaviour
                 GeneralGameManager.instance.PlayerDefeated();
                 gameObject.SetActive(false);
                
-            }
         }
     }
+}
 

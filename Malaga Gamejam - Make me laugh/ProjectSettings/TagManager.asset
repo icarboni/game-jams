@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - HealthSlider2
+  - HealthSlider1
+  - cow
   layers:
   - Default
   - TransparentFX
