@@ -24,9 +24,6 @@ public class CharacterController : MonoBehaviour
     private float inputThreshold = 0.1f;
     private PlayerInput playerInput;
     private Vector2 mousePos;
-
-    [Header("Flip x on direction")]
-    public List<SpriteRenderer> spriteRenderers = new List<SpriteRenderer>();
     private void Awake()
     {
         torsoRB = torso.GetComponent<Rigidbody2D>();
@@ -93,11 +90,6 @@ public class CharacterController : MonoBehaviour
                 Move(torsoRB, Vector2.right, speed, speed);
                 currentWeaponArm = weaponArmRight;
                 weaponArmLeft.targetRotation = -15;
-
-                foreach (var spriteRenderer in spriteRenderers)
-                {
-                    spriteRenderer.flipX = false;
-                }
                 break;
             case PlayerMovementStates.WalkLeft:
                 anim.Play("WalkLeft");
@@ -105,12 +97,7 @@ public class CharacterController : MonoBehaviour
                 Move(torsoRB, Vector2.left, speed, speed);
                 currentWeaponArm = weaponArmLeft;
                 weaponArmRight.targetRotation = 15;
-                foreach (var spriteRenderer in spriteRenderers)
-                {
-                    spriteRenderer.flipX = true;
-                }
                 break;
-
             default:
                 break;
         }
