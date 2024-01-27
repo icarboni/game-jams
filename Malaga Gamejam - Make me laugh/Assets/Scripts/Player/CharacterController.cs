@@ -29,18 +29,12 @@ public class CharacterController : MonoBehaviour
         torsoRB = torso.GetComponent<Rigidbody2D>();
         currentWeaponArm = weaponArmRight;
         playerInput = GetComponent<PlayerInput>();
-        
+
+
+        SpawnPoints spawnPoints = GameObject.Find("SpawnPoints").GetComponent<SpawnPoints>();
+        transform.position = spawnPoints.GetRandomTransform().position;
     }
 
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawSphere(mousePos, 1);
-    }
-     public void OnPlayerJoined()
-    {
-        Debug.Log("Player Joined!!!!!!!!!!!!!!!");
-    }
     private void Update()
     {
         _PlayerInput();
