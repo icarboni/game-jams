@@ -4,10 +4,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 
+
 public class UIManager : MonoBehaviour
 {
     public GameObject optionsPanel;
     public AudioSource clip;
+   
+
+    
     public void OptionsPanel()
     {
         Time.timeScale = 0;
