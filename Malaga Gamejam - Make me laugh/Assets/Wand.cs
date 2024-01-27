@@ -11,6 +11,8 @@ public class Wand : MonoBehaviour
     private CharacterController characterController;
     private PlayerMovementStates movementStates;
 
+    private bool canFire = true;
+
     private void Awake()
     {
         player = transform.root.gameObject;
@@ -50,11 +52,22 @@ public class Wand : MonoBehaviour
 
     public void OnFire(InputAction.CallbackContext context)
     {
-            Debug.Log("Fire! " + context.ReadValue<float>());
-            magicProjectiles[0].Shoot(-transform.up,BulletInstanationLocation.position);
-        if (context.ReadValue<float>() > 0.5F)
+        if (context.ReadValue<float>() > 0.5F && canFire)
         {
-
+            StartCoroutine(FireCoroutine());
         }
     }
+
+    private IEnumerator FireCoroutine()
+    {
+        canFire = false; 
+
+        Debug.Log("Fire!");
+        magicProjectiles[0].Shoot(-transform.up, BulletInstanationLocation.position);
+
+        yield return new WaitForSeconds(0.5f); 
+
+        canFire = true; 
+    }
 }
+

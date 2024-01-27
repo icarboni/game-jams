@@ -373,7 +373,7 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.57}
-  m_ConnectedAnchor: {x: 0.6099999, y: 0.42000043}
+  m_ConnectedAnchor: {x: 0.60999995, y: 0.42000073}
   m_UseMotor: 0
   m_Motor:
     m_MotorSpeed: 0
@@ -424,7 +424,7 @@ Transform:
   m_GameObject: {fileID: 7989103437697891463}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.469913, y: -1.67, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.42547, y: 0.42547, z: 0.42547}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7989103437258182280}
@@ -942,7 +942,7 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.49}
-  m_ConnectedAnchor: {x: -0.6999999, y: 0.3000003}
+  m_ConnectedAnchor: {x: -0.6999999, y: 0.3000005}
   m_UseMotor: 0
   m_Motor:
     m_MotorSpeed: 0
@@ -1105,7 +1105,7 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.55}
-  m_ConnectedAnchor: {x: 0.3, y: -0.94000006}
+  m_ConnectedAnchor: {x: 0.30000004, y: -0.94}
   m_UseMotor: 0
   m_Motor:
     m_MotorSpeed: 0
@@ -1268,7 +1268,7 @@ HingeJoint2D:
   m_BreakTorque: Infinity
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.46}
-  m_ConnectedAnchor: {x: -0.3, y: -1.03}
+  m_ConnectedAnchor: {x: -0.30000004, y: -1.0300003}
   m_UseMotor: 0
   m_Motor:
     m_MotorSpeed: 0
