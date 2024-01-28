@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class Wand : MonoBehaviour
 {
-    public List<Projectile> magicProjectiles = new List<Projectile>();
+    public List<GameObject> magicProjectiles = new List<GameObject>();
     public Transform BulletInstanationLocation;
     private GameObject player;
     private CharacterController characterController;
@@ -63,7 +63,7 @@ public class Wand : MonoBehaviour
         canFire = false; 
 
         Debug.Log("Fire!");
-        magicProjectiles[0].Shoot(-transform.up, BulletInstanationLocation.position);
+        magicProjectiles[0].GetComponent<Projectile>().Shoot(-transform.up, BulletInstanationLocation.position);
 
         yield return new WaitForSeconds(0.5f); 
 

@@ -1304,6 +1304,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2253384780252111700, guid: cff50a4125f90e84397ab2e5e0c45802, type: 3}
+      propertyPath: magicProjectiles.Array.data[0]
+      value: 
+      objectReference: {fileID: 6532106299199456171, guid: 9048d1a8b16e30346938c7b09f332863, type: 3}
     - target: {fileID: 8356063546465263832, guid: cff50a4125f90e84397ab2e5e0c45802, type: 3}
       propertyPath: m_Name
       value: Wand
