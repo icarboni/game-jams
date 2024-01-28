@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerManager : Singleton<PlayerManager>
 {
@@ -18,6 +19,31 @@ public class PlayerManager : Singleton<PlayerManager>
     public GameObject Rabbit;
 
     public GameObject startButton;
+
+    void OnEnable()
+    {
+        Debug.Log("OnEnable called");
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    // called second
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Debug.Log("OnSceneLoaded: " + scene.name);
+        Debug.Log(mode);
+        if (scene.name == "MenuScene")
+        {
+            Player1TextToJoin = GameObject.Find("Holder1");
+            Player2TextToJoin = GameObject.Find("Holder2");
+            Rabbit = GameObject.Find("Bunny");
+            Bunny = GameObject.Find("Rabbit");
+            startButton = GameObject.Find("Start");
+
+            Bunny.SetActive(false);
+            Rabbit.SetActive(false);
+            startButton.SetActive(false);
+        }
+    }
     public void OnPlayerJoined(PlayerInput playerInput) {
         if (p1 == null)
         {

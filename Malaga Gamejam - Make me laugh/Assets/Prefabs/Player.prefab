@@ -1400,12 +1400,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2253384780252111700, guid: cff50a4125f90e84397ab2e5e0c45802, type: 3}
       propertyPath: magicProjectiles.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2253384780252111700, guid: cff50a4125f90e84397ab2e5e0c45802, type: 3}
       propertyPath: magicProjectiles.Array.data[2]
       value: 
       objectReference: {fileID: 8043684386853691414, guid: b964f7436f3d2154fa9683eaa8cb2cc1, type: 3}
+    - target: {fileID: 2253384780252111700, guid: cff50a4125f90e84397ab2e5e0c45802, type: 3}
+      propertyPath: magicProjectiles.Array.data[3]
+      value: 
+      objectReference: {fileID: 7238709191997943247, guid: 1009470b185d20140ad9273d2ec086c7, type: 3}
     - target: {fileID: 4085663424594660669, guid: cff50a4125f90e84397ab2e5e0c45802, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.20240413

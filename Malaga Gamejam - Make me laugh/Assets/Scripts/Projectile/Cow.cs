@@ -13,6 +13,10 @@ public class Cow : Projectile
     public override void OnCollisionHit(Collision2D collision)
     {
         base.OnCollisionHit(collision);
+        AudioClip randomSound = AudioManager.Instance.GetAudioFromObjectArray(Sounds.Propsounds,"moo");
+
+        AudioManager.Instance.PlaySoundRandomPitch(randomSound, 1, 0.7f, 1.2f, "PropSounds", Vector3.zero);
+
         Transform playerModel = collision.transform.root.transform.Find("Player Model/Torso");
         Transform spriteRenderer = collision.transform.root.transform.Find("Player Model/Torso/SpriteHolder");
         StartCoroutine(ChangeAppearance(spriteRenderer, playerModel.gameObject));
