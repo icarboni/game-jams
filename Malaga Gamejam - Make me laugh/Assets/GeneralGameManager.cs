@@ -23,8 +23,8 @@ public class GeneralGameManager : MonoBehaviour
         playerHealthSlider1 = GameObject.FindWithTag("HealthSlider1").GetComponent<Slider>();
         playerHealthSlider2 = GameObject.FindWithTag("HealthSlider2").GetComponent<Slider>();
 
-        playerHP1 = GameObject.FindWithTag("p1").GetComponent<PlayerHealth>();
-        playerHP2 = GameObject.FindWithTag("p2").GetComponent<PlayerHealth>();
+        playerHP1 = GameObject.FindWithTag("player1").GetComponent<PlayerHealth>();
+        playerHP2 = GameObject.FindWithTag("player2").GetComponent<PlayerHealth>();
         UpdateHealthUI();
 
     }
@@ -38,19 +38,49 @@ public class GeneralGameManager : MonoBehaviour
 
     }
 
+    public void PlayerJoined(int playerNumber, PlayerHealth playerHealth)
+    {
+        if (playerNumber == 1)
+        {
+            playerHealthSlider1.gameObject.SetActive(true);
+            playerHP1 = playerHealth;
+            playerHealthSlider1.maxValue = playerHP1.maxHealth / 10;
+            UpdateHealthSlider(playerHealthSlider1, playerHP1);
+        }
+        else if (playerNumber == 2)
+        {
+            playerHealthSlider2.gameObject.SetActive(true);
+            playerHP2 = playerHealth;
+            playerHealthSlider2.maxValue = playerHP2.maxHealth / 10;
+            UpdateHealthSlider(playerHealthSlider2, playerHP2);
+        }
+    }
+
+    public void PlayerLeft(int playerNumber)
+    {
+        if (playerNumber == 1)
+        {
+            playerHealthSlider1.gameObject.SetActive(false);
+        }
+        else if (playerNumber == 2)
+        {
+            playerHealthSlider2.gameObject.SetActive(false);
+        }
+    }
+
     public void UpdateHealthUI()
     {
-        float currentplayer1 = playerHP1.currentHealth;
-        float currentplayer2 = playerHP2.currentHealth;
+        if (playerHP1 != null)
+            UpdateHealthSlider(playerHealthSlider1, playerHP1);
 
-        currentplayer1 = Mathf.Max(0, currentplayer1);
-        currentplayer2 = Mathf.Max(0, currentplayer2);
-
-        playerHealthSlider1.maxValue = playerHP1.maxHealth / 10;
-        playerHealthSlider2.maxValue = playerHP2.maxHealth / 10;
-
-        playerHealthSlider1.value = currentplayer1 / 10;
-        playerHealthSlider2.value = currentplayer2 / 10;
-
+        if (playerHP2 != null)
+            UpdateHealthSlider(playerHealthSlider2, playerHP2);
     }
+
+    private void UpdateHealthSlider(Slider slider, PlayerHealth playerHealth)
+    {
+        float currentHealth = Mathf.Max(0, playerHealth.currentHealth);
+        slider.value = currentHealth / 10;
+    }
+}
 }
