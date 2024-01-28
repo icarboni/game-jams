@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.InputSystem;
 public class GeneralGameManager : MonoBehaviour
 {
     public static GeneralGameManager instance;
@@ -10,6 +10,10 @@ public class GeneralGameManager : MonoBehaviour
     private PlayerHealth playerHP1;
     private PlayerHealth playerHP2;
 
+    public PlayerInput player1;
+    public PlayerInput player2;
+
+
     void Start()
     {
         instance = this;
@@ -17,6 +21,10 @@ public class GeneralGameManager : MonoBehaviour
         // Assuming your sliders are initially inactive
         playerHealthSlider1.gameObject.SetActive(false);
         playerHealthSlider2.gameObject.SetActive(false);
+
+        player1 = PlayerManager.Instance.p1;
+
+        player2 = PlayerManager.Instance.p2;
     }
 
     public void PlayerJoined(int playerNumber, PlayerHealth playerHealth)

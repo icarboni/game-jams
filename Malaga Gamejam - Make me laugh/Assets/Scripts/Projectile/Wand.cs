@@ -63,7 +63,9 @@ public class Wand : MonoBehaviour
         canFire = false; 
 
         Debug.Log("Fire!");
-        magicProjectiles[0].GetComponent<Projectile>().Shoot(-transform.up, BulletInstanationLocation.position);
+        GameObject rndProjectile = magicProjectiles[Random.Range(0, magicProjectiles.Count)];
+        GameObject go = Instantiate(rndProjectile, BulletInstanationLocation.position,Quaternion.identity);
+        go.GetComponent<Projectile>().Shoot(-transform.up, BulletInstanationLocation.position);
 
         yield return new WaitForSeconds(0.5f); 
 
