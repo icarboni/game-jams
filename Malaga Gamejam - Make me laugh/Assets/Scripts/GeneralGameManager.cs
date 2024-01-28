@@ -1,74 +1,93 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+
 public class GeneralGameManager : MonoBehaviour
 {
     public static GeneralGameManager instance;
-    public Slider playerHealthSlider1;
-    public Slider playerHealthSlider2;
-    private PlayerHealth playerHP1;
-    private PlayerHealth playerHP2;
-
     public PlayerInput player1;
     public PlayerInput player2;
 
+    private PlayerHealth playerHP1;
+    private PlayerHealth playerHP2;
 
-    void Start()
+    public Slider healthSlider1;
+    public Slider healthSlider2;
+
+    private void Start()
     {
         instance = this;
 
-        // Assuming your sliders are initially inactive
-        playerHealthSlider1.gameObject.SetActive(false);
-        playerHealthSlider2.gameObject.SetActive(false);
-
         player1 = PlayerManager.Instance.p1;
-
         player2 = PlayerManager.Instance.p2;
+
+        // Assuming your players are initially active
+        playerHP1 = player1.GetComponent<PlayerHealth>();
+        playerHP2 = player2.GetComponent<PlayerHealth>();
+
+        // Find sliders by tag
+        healthSlider1 = GameObject.FindGameObjectWithTag("HealthSlider1").GetComponent<Slider>();
+        healthSlider2 = GameObject.FindGameObjectWithTag("HealthSlider2").GetComponent<Slider>();
+
+        // Update sliders at the start
+        UpdateHealthUI();
     }
 
-    public void PlayerJoined(int playerNumber, PlayerHealth playerHealth)
+    public void PlayerJoined(PlayerHealth playerHealth)
     {
-        if (playerNumber == 1)
+        if (player1.gameObject == playerHealth.gameObject)
         {
-            playerHealthSlider1.gameObject.SetActive(true);
             playerHP1 = playerHealth;
-            playerHealthSlider1.maxValue = playerHP1.maxHealth / 10;
-            UpdateHealthSlider(playerHealthSlider1, playerHP1);
         }
-        else if (playerNumber == 2)
+        else if (player2.gameObject == playerHealth.gameObject)
         {
-            playerHealthSlider2.gameObject.SetActive(true);
             playerHP2 = playerHealth;
-            playerHealthSlider2.maxValue = playerHP2.maxHealth / 10;
-            UpdateHealthSlider(playerHealthSlider2, playerHP2);
         }
     }
 
-    public void PlayerLeft(int playerNumber)
+    public void PlayerLeft(PlayerHealth playerHealth)
     {
-        if (playerNumber == 1)
+        if (player1.gameObject == playerHealth.gameObject)
         {
-            playerHealthSlider1.gameObject.SetActive(false);
+            playerHP1 = null;
         }
-        else if (playerNumber == 2)
+        else if (player2.gameObject == playerHealth.gameObject)
         {
-            playerHealthSlider2.gameObject.SetActive(false);
+            playerHP2 = null;
         }
+    }
+
+    
+
+    private void CheckForVictory()
+    {
+        if (playerHP1 != null && playerHP1.currentHealth <= 0)
+        {
+            PlayerDefeated(2); // Player 2 wins
+        }
+        else if (playerHP2 != null && playerHP2.currentHealth <= 0)
+        {
+            PlayerDefeated(1); // Player 1 wins
+        }
+    }
+
+    private void PlayerDefeated(int winningPlayer)
+    {
+        Debug.Log($"Player {winningPlayer} wins!");
+        // Add your logic for what happens when a player wins
     }
 
     public void UpdateHealthUI()
     {
-        if (playerHP1 != null)
-            UpdateHealthSlider(playerHealthSlider1, playerHP1);
+        CheckForVictory();
+        if (healthSlider1 != null && playerHP1 != null)
+        {
+            healthSlider1.value = playerHP1.currentHealth / playerHP1.maxHealth;
+        }
 
-        if (playerHP2 != null)
-            UpdateHealthSlider(playerHealthSlider2, playerHP2);
-    }
-
-    private void UpdateHealthSlider(Slider slider, PlayerHealth playerHealth)
-    {
-        float currentHealth = Mathf.Max(0, playerHealth.currentHealth);
-        slider.value = currentHealth / 10;
+        if (healthSlider2 != null && playerHP2 != null)
+        {
+            healthSlider2.value = playerHP2.currentHealth / playerHP2.maxHealth;
+        }
     }
 }

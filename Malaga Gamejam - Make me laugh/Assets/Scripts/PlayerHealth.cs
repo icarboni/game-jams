@@ -1,6 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour, ITakeDamage
 {
@@ -8,33 +8,22 @@ public class PlayerHealth : MonoBehaviour, ITakeDamage
     public static PlayerHealth Instance;
     public float maxHealth = 10;
     public float currentHealth = 10;
-    public bool player1win = false;
-    public bool player2win = false;
     private bool canTakeDamage = true;
     public float damageCooldown = 1f;
 
-    // Start is called before the first frame update
+    private GeneralGameManager gameManager; // Reference to the GameManager
 
     private void Awake()
     {
         Instance = this;
 
-        GeneralGameManager gameManager = GeneralGameManager.instance;
+        gameManager = GeneralGameManager.instance;
         if (gameManager != null)
         {
-            gameManager.PlayerJoined(playerNumber, this);
+            gameManager.PlayerJoined(this);
         }
     }
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     public void TakeDamage(float damageAmount)
     {
         if (canTakeDamage)
@@ -45,7 +34,7 @@ public class PlayerHealth : MonoBehaviour, ITakeDamage
             if (currentHealth <= 0)
             {
                 // Player death logic
-                // GeneralGameManager.instance.PlayerDefeated();
+                // Instead of handling PlayerDefeated here, notify GameManager
                 gameObject.SetActive(false);
             }
 
@@ -65,4 +54,3 @@ public class PlayerHealth : MonoBehaviour, ITakeDamage
         Debug.Log("COLLISION WERKT YIPPEE");
     }
 }
-
