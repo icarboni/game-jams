@@ -73,15 +73,9 @@ public class MeleeSlap : MonoBehaviour
         {
             Debug.Log("OUUUUUUCH");
             enemyplayerhealth.TakeDamage(2);
-            StartCoroutine(DamageCooldown());
             gm.UpdateHealthUI();
         }
     }
 
-    IEnumerator DamageCooldown()
-    {
-        cooldownStart = true;
-        yield return new WaitForSeconds(cooldownTimer);
-        cooldownStart = false;
-    }
+  
 }
