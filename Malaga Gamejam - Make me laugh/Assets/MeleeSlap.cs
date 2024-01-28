@@ -4,57 +4,65 @@ using UnityEngine;
 
 public class MeleeSlap : MonoBehaviour
 {
-    public float damage;
-    public Vector3 pos;
-    public float velocity;
-    private Vector3 mousePosition;
-    public float moveSpeed = 0.1f;
-    private GeneralGameManager gm;
-    public float cooldownTimer;
-    public bool cooldownStart = false;
+    private bool canDealDamage = true;
+    private GameObject player;
+    private CharacterController characterController;
+    private PlayerMovementStates movementStates;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        gm = GameObject.FindWithTag("GameController").GetComponent<GeneralGameManager>();
-        cooldownTimer = 5;
-
+        player = transform.root.gameObject;
+        characterController = player.GetComponent<CharacterController>();
+        movementStates = PlayerMovementStates.Idle;
     }
 
-    void Awake()
+    private void Update()
     {
-        pos = transform.position;
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        //velocity of the sword
-        velocity = (transform.position - pos).magnitude / Time.deltaTime;
-        pos = transform.position;
+        if (characterController.movementStates != movementStates)
+        {
+            movementStates = characterController.movementStates;
+            switch (characterController.movementStates)
+            {
+                case PlayerMovementStates.Idle:
+                    break;
+                case PlayerMovementStates.WalkRight:
+                    Transform newPosRight = characterController.weaponArmRight.transform.GetChild(0);
+                    transform.parent = newPosRight;
+                    transform.position = newPosRight.position;
+                    transform.localRotation = Quaternion.Euler(0, 0, 0);
+                    transform.localScale = new Vector3(1, 1, 1);
+                    break;
+                case PlayerMovementStates.WalkLeft:
+                    Transform newPosLeft = characterController.weaponArmLeft.transform.GetChild(0);
+                    transform.parent = newPosLeft;
+                    transform.position = newPosLeft.position;
+                    transform.localRotation = Quaternion.Euler(0, 0, 0);
+                    transform.localScale = new Vector3(1, 1, 1);
 
-        //
-        mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        transform.position = Vector2.Lerp(transform.position, mousePosition, moveSpeed);
-
+                    break;
+                default:
+                    break;
+            }
+        }
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        takeDamage damageable = collision.gameObject.GetComponent<takeDamage>();
-        if (damageable != null && !cooldownStart)
+        if (canDealDamage)
         {
-            damageable.TakeDamage(2);
-            StartCoroutine(damageCooldown());
-            gm.UpdateHealthUI();
+            takeDamage damageable = collision.gameObject.GetComponent<takeDamage>();
+            if (damageable != null)
+            {
+                damageable.TakeDamage(5f);
+                StartCoroutine(Cooldown());
+            }
         }
-
     }
+   
 
-
-    IEnumerator damageCooldown()
+    private IEnumerator Cooldown()
     {
-        cooldownStart = true;
-        yield return new WaitForSeconds(cooldownTimer);
-        cooldownStart = false;
-        yield return null;
+        canDealDamage = false;
+        yield return new WaitForSeconds(2f);
+        canDealDamage = true;
     }
 }
