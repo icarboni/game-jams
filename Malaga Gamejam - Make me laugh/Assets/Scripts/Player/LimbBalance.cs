@@ -16,6 +16,6 @@ public class LimbBalance : MonoBehaviour
 
     private void Update()
     {
-        rb.MoveRotation(Mathf.LerpAngle(rb.rotation, targetRotation, force * Time.deltaTime));
+        rb.MoveRotation(Mathf.LerpAngle(rb.rotation, targetRotation, 1));
     }
 }
