@@ -11,11 +11,14 @@ public class MeleeSlap : MonoBehaviour
     private CharacterController characterController;
     private PlayerMovementStates movementStates;
     private GameObject player;
+    private PlayerHealth enemyplayerhealth;
 
+    public WeapongIgnoreCollision WeapongIgnoreCollision;
 
     void Start()
     {
         gm = GameObject.FindWithTag("GameController").GetComponent<GeneralGameManager>();
+
     }
 
     private void Awake()
@@ -23,6 +26,8 @@ public class MeleeSlap : MonoBehaviour
         player = transform.root.gameObject;
         characterController = player.GetComponent<CharacterController>();
         movementStates = PlayerMovementStates.Idle;
+        var col = transform.root.GetComponentsInChildren<Collider2D>();
+        WeapongIgnoreCollision.IgnoreCol(col);
     }
 
     void Update()
@@ -40,6 +45,8 @@ public class MeleeSlap : MonoBehaviour
                     transform.position = newPosRight.position;
                     transform.localRotation = Quaternion.Euler(0, 0, 0);
                     transform.localScale = new Vector3(1, 1, 1);
+                    var col = transform.root.GetComponentsInChildren<Collider2D>();
+                    WeapongIgnoreCollision.IgnoreCol(col);
                     break;
                 case PlayerMovementStates.WalkLeft:
                     Transform newPosLeft = characterController.weaponArmLeft.transform.GetChild(0);
@@ -47,6 +54,8 @@ public class MeleeSlap : MonoBehaviour
                     transform.position = newPosLeft.position;
                     transform.localRotation = Quaternion.Euler(0, 0, 0);
                     transform.localScale = new Vector3(1, 1, 1);
+                    var cols = transform.root.GetComponentsInChildren<Collider2D>();
+                    WeapongIgnoreCollision.IgnoreCol(cols);
 
                     break;
                 default:
@@ -57,11 +66,13 @@ public class MeleeSlap : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("OUUUUUUCH");
-        takeDamage damageable = collision.gameObject.GetComponent<takeDamage>();
-        if (damageable != null && !cooldownStart)
+        Debug.Log("Gehit");
+        //if (collision.transform.root == transform.root) return;
+        enemyplayerhealth = collision.transform.root.gameObject.GetComponent<PlayerHealth>();
+        if (enemyplayerhealth != null && !cooldownStart)
         {
-            damageable.TakeDamage(2);
+            Debug.Log("OUUUUUUCH");
+            enemyplayerhealth.TakeDamage(2);
             StartCoroutine(DamageCooldown());
             gm.UpdateHealthUI();
         }

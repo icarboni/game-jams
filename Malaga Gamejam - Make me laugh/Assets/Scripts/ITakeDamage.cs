@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-public interface takeDamage
+public interface ITakeDamage
 {
     void TakeDamage(float damageAmount);
 }
+

@@ -1370,9 +1370,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8177460369044022798}
   - component: {fileID: 8748062991776925435}
-  - component: {fileID: 8748062991776925434}
   - component: {fileID: 8748062991776925437}
   - component: {fileID: 8748062991776925436}
+  - component: {fileID: 6067864846293673717}
   m_Layer: 0
   m_Name: WeaponHolderLollipop
   m_TagString: Player
@@ -1411,21 +1411,7 @@ MonoBehaviour:
   damage: 0
   moveSpeed: 0.1
   cooldownTimer: 0
---- !u!114 &8748062991776925434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8748062991776925439}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a8d4daa3188a31498a10a28dac5c279, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 2
-  moveSpeed: 10
-  cooldownTimer: 5
+  WeapongIgnoreCollision: {fileID: 6067864846293673717}
 --- !u!61 &8748062991776925437
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1468,6 +1454,18 @@ CircleCollider2D:
   m_Offset: {x: 2.35, y: 0.46}
   serializedVersion: 2
   m_Radius: 0.7
+--- !u!114 &6067864846293673717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8748062991776925439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f9ee80a4a0bda44c8dd99f39aafa814, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8895952286632000137
 GameObject:
   m_ObjectHideFlags: 0
