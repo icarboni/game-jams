@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, ITakeDamage
 {
     public int playerNumber;
     public static PlayerHealth Instance;
@@ -10,6 +10,8 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth = 10;
     public bool player1win = false;
     public bool player2win = false;
+    private bool canTakeDamage = true;
+    public float damageCooldown = 1f;
 
     // Start is called before the first frame update
 
@@ -20,7 +22,7 @@ public class PlayerHealth : MonoBehaviour
         GeneralGameManager gameManager = GeneralGameManager.instance;
         if (gameManager != null)
         {
-            gameManager.PlayerJoined(playerNumber, GetComponent<PlayerHealth>());
+            gameManager.PlayerJoined(playerNumber, this);
         }
     }
     void Start()
@@ -35,15 +37,32 @@ public class PlayerHealth : MonoBehaviour
     }
     public void TakeDamage(float damageAmount)
     {
-        currentHealth -= damageAmount;
-
-        if (currentHealth <= 0)
+        if (canTakeDamage)
         {
-                //playerdeath
-                //GeneralGameManager.instance.PlayerDefeated();
+            currentHealth -= damageAmount;
+            Debug.Log($"Player {playerNumber} took {damageAmount} damage. Current health: {currentHealth}");
+
+            if (currentHealth <= 0)
+            {
+                // Player death logic
+                // GeneralGameManager.instance.PlayerDefeated();
                 gameObject.SetActive(false);
-               
+            }
+
+            StartCoroutine(DamageCooldown());
         }
+    }
+
+    IEnumerator DamageCooldown()
+    {
+        canTakeDamage = false;
+        yield return new WaitForSeconds(damageCooldown);
+        canTakeDamage = true;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("COLLISION WERKT YIPPEE");
     }
 }
 
