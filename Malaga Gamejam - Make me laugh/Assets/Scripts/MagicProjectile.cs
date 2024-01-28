@@ -14,5 +14,6 @@ public class MagicProjectile : ScriptableObject
         Rigidbody2D rb = go.GetComponent<Rigidbody2D>();
 
         rb.AddForce(dir * launchingForce, ForceMode2D.Impulse);
+        Destroy(go, 5f);
     }
 }
