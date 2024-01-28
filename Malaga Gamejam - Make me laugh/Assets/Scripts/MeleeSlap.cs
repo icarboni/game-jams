@@ -1,60 +1,41 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class MeleeSlap : MonoBehaviour
 {
     public float damage;
-    public Vector3 pos;
-    public float velocity;
-    private Vector3 mousePosition;
-    public float moveSpeed = 0.1f;
+    public float moveSpeed = 10f;
     private GeneralGameManager gm;
-    public float cooldownTimer;
-    public bool cooldownStart = false;
+    public float cooldownTimer = 0.8f;
+    private bool cooldownStart = false;
 
-    // Start is called before the first frame update
     void Start()
     {
         gm = GameObject.FindWithTag("GameController").GetComponent<GeneralGameManager>();
-        cooldownTimer = 5;
-
     }
 
-    void Awake()
-    {
-        pos = transform.position;
-    }
-    // Update is called once per frame
     void Update()
     {
-        //velocity of the sword
-        velocity = (transform.position - pos).magnitude / Time.deltaTime;
-        pos = transform.position;
-
-        //
-        mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        transform.position = Vector2.Lerp(transform.position, mousePosition, moveSpeed);
-
+        // Set the sword position directly based on the mouse position
+        //Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        //transform.position = new Vector3(mousePosition.x, mousePosition.y, transform.position.z);
     }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         takeDamage damageable = collision.gameObject.GetComponent<takeDamage>();
         if (damageable != null && !cooldownStart)
         {
             damageable.TakeDamage(2);
-            StartCoroutine(damageCooldown());
+            StartCoroutine(DamageCooldown());
             gm.UpdateHealthUI();
         }
-
     }
 
-
-    IEnumerator damageCooldown()
+    IEnumerator DamageCooldown()
     {
         cooldownStart = true;
         yield return new WaitForSeconds(cooldownTimer);
         cooldownStart = false;
-        yield return null;
     }
 }

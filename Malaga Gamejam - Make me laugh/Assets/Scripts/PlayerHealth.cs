@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public int playerNumber;
     public static PlayerHealth Instance;
     public float maxHealth = 10;
     public float currentHealth = 10;
@@ -15,6 +16,12 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+
+        GeneralGameManager gameManager = GeneralGameManager.instance;
+        if (gameManager != null)
+        {
+            gameManager.PlayerJoined(playerNumber, GetComponent<PlayerHealth>());
+        }
     }
     void Start()
     {
@@ -33,7 +40,7 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
                 //playerdeath
-                GeneralGameManager.instance.PlayerDefeated();
+                //GeneralGameManager.instance.PlayerDefeated();
                 gameObject.SetActive(false);
                
         }
