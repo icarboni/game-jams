@@ -8,6 +8,10 @@ public class Mushroom : Projectile
     {
         base.OnCollisionHit(collision);
         Transform head = collision.transform.root.transform.Find("Player Model/Torso/Head");
-        head.GetComponent<CharacterController>().torso.transform.localScale = new Vector3(head.localScale.x, head.localScale.y, head.localScale.z);
+        if (head.localScale.y > 1.7) return;
+        head.localScale = new Vector3(head.localScale.x * 1.2f, head.localScale.y * 1.2f, head.localScale.z * 1.2f);
+        head.GetComponent<Rigidbody2D>().mass *= 2f;
+        head.localPosition = new Vector3(head.localPosition.x, head.localPosition.y + (head.localScale.y - 1.2f), head.localPosition.z);
+        Destroy(gameObject);
     }
 }

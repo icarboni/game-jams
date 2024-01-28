@@ -14,7 +14,7 @@ public class UIMenu : MonoBehaviour
 
     public void StartGame()
     {
-       // SceneManager.LoadScene("GameScene");
+       SceneManager.LoadScene("JerrysTestingScene");
     }
 
     public void Options()

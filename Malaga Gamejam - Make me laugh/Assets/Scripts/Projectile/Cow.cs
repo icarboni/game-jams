@@ -4,12 +4,51 @@ using UnityEngine;
 
 public class Cow : Projectile
 {
-    public Sprite cow;
+    private Sprite cow;
+    public float cowDuration;
+    private void Awake()
+    {
+        cow = GetComponent<SpriteRenderer>().sprite;
+    }
     public override void OnCollisionHit(Collision2D collision)
     {
         base.OnCollisionHit(collision);
-        Transform playerModel = collision.transform.root.transform.Find("Player Model");
-        playerModel.gameObject.SetActive(false);
-        Transform spriteRenderer = collision.transform.root.transform.Find("Player Model");
+        Transform playerModel = collision.transform.root.transform.Find("Player Model/Torso");
+        Transform spriteRenderer = collision.transform.root.transform.Find("Player Model/Torso/SpriteHolder");
+        StartCoroutine(ChangeAppearance(spriteRenderer, playerModel.gameObject));
+        GetComponent<Collider2D>().enabled = false;
+        GetComponent<SpriteRenderer>().enabled = false;
     }
+    public IEnumerator ChangeAppearance(Transform spriteRenderer, GameObject PlayerModel)
+    {
+        PlayerModel.GetComponent<SpriteRenderer>().enabled = false;
+        foreach (Transform child in PlayerModel.transform)
+        {
+            if (spriteRenderer.transform == child) continue;
+
+            if (child.TryGetComponent<SpriteRenderer>(out SpriteRenderer spriteRenderer1))
+            {
+                spriteRenderer1.enabled = false;
+            }
+        }
+        spriteRenderer.GetComponent<SpriteRenderer>().sprite = cow;
+        spriteRenderer.GetComponent<CircleCollider2D>().enabled = true;
+        yield return new WaitForSeconds(cowDuration);
+
+        spriteRenderer.GetComponent<SpriteRenderer>().sprite = null;
+        spriteRenderer.GetComponent<CircleCollider2D>().enabled = false;
+
+        PlayerModel.GetComponent<SpriteRenderer>().enabled = true;
+        foreach (Transform child in PlayerModel.transform)
+        {
+            if (spriteRenderer.transform == child) continue;
+
+            if (child.TryGetComponent<SpriteRenderer>(out SpriteRenderer spriteRenderer1))
+            {
+                spriteRenderer1.enabled = true;
+            }
+        }
+        Destroy(gameObject);
+    }
+    
 }
