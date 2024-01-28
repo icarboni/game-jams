@@ -14,14 +14,23 @@ public class UIMenu : MonoBehaviour
 
     public void StartGame()
     {
-       SceneManager.LoadScene("JerrysTestingScene");
+       SceneManager.LoadScene("AnimationScene");
     }
 
     public void Options()
     {
         //sonido, gráficos...
     }
+    public void GameOver()
+    {
+        SceneManager.LoadScene("EndScene");
 
+    }
+    public void MeleeLevel()
+    {
+        SceneManager.LoadScene("rubenscene");
+
+    }
     public void QuitGame()
     {
         Application.Quit();

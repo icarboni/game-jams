@@ -36,6 +36,7 @@ public class PlayerHealth : MonoBehaviour, ITakeDamage
                 // Player death logic
                 // Instead of handling PlayerDefeated here, notify GameManager
                 gameObject.SetActive(false);
+                SceneManager.LoadScene("EndScene");
             }
 
             StartCoroutine(DamageCooldown());
