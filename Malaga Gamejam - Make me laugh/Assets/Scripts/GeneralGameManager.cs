@@ -31,6 +31,10 @@ public class GeneralGameManager : MonoBehaviour
 
         // Update sliders at the start
         UpdateHealthUI();
+
+        AudioClip music = AudioManager.Instance.GetAudioFromObjectArray(Sounds.music, "Hardcore song");
+
+        AudioManager.Instance.PlaySound(music, .3f, "Music", Vector3.zero);
     }
 
     public void PlayerJoined(PlayerHealth playerHealth)

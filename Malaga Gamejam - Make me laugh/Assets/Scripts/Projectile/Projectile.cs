@@ -5,6 +5,7 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     public float launchingForce;
+    public float damage;
     public virtual void Shoot(Vector2 dir, Vector2 pos)
     {
         Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
@@ -20,7 +21,13 @@ public class Projectile : MonoBehaviour
     {
         if (collision.collider.CompareTag("Player"))
         {
+            var enemyplayerhealth = collision.transform.root.gameObject.GetComponent<PlayerHealth>();
             OnCollisionHit(collision);
+            enemyplayerhealth.TakeDamage(damage);
+            var gm = GameObject.FindWithTag("GameController").GetComponent<GeneralGameManager>();
+
+            gm.UpdateHealthUI();
+
         }
     }
 

@@ -10,6 +10,7 @@ public static class Sounds
 
     //AudioManager.instance.PlaySoundRandomPitch(randomSound, 1, 0.7f, 1.2f, "MagicProjectiles", Vector3.zero);
     public static Object[] projectileSounds;
+    public static Object[] Propsounds;
     public static Object[] stepSounds;
     public static Object[] music;
     public static Object[] other;
@@ -32,6 +33,7 @@ public static class Sounds
     public static void GetSounds()
     {
         projectileSounds = Resources.LoadAll("Audio/MagicSounds", typeof(AudioClip));
+        Propsounds = Resources.LoadAll("Audio/PropSounds", typeof(AudioClip));
         stepSounds = Resources.LoadAll("Audio/StepSounds", typeof(AudioClip));
         music = Resources.LoadAll("Audio/Music", typeof(AudioClip));
         other = Resources.LoadAll("Audio/Other", typeof(AudioClip));

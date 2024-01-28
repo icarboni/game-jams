@@ -1844,8 +1844,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player1: {fileID: 176475250}
   player2: {fileID: 1960413829}
-  healthSlider1: {fileID: 0}
-  healthSlider2: {fileID: 0}
+  healthSlider1: {fileID: 2032838438}
+  healthSlider2: {fileID: 1921806577}
 --- !u!1 &1921806575
 GameObject:
   m_ObjectHideFlags: 0

@@ -63,6 +63,11 @@ public class Wand : MonoBehaviour
         canFire = false; 
 
         Debug.Log("Fire!");
+
+        AudioClip randomSound = AudioManager.Instance.GetAudioFromObjectArray(Sounds.projectileSounds, "ProjectileStart");
+
+        AudioManager.Instance.PlaySoundRandomPitch(randomSound, .6f, 0.7f, 1.2f, "PropSounds", Vector3.zero);
+
         GameObject rndProjectile = magicProjectiles[Random.Range(0, magicProjectiles.Count)];
         GameObject go = Instantiate(rndProjectile, BulletInstanationLocation.position,Quaternion.identity);
         go.GetComponent<Projectile>().Shoot(-transform.up, BulletInstanationLocation.position);

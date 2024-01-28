@@ -136,5 +136,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8771d727c9ba9214abe6daeb368f1404, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  launchingForce: 5
-  lifeTime: 5
+  launchingForce: 8
+  damage: 1

@@ -136,5 +136,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5fd388526638c94f8502726cbc2b192, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  launchingForce: 5
+  launchingForce: 8
+  damage: 1
   cowDuration: 5

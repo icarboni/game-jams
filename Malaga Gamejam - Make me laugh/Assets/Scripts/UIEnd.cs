@@ -18,6 +18,14 @@ public class UIEnd : MonoBehaviour
     public void StartGame()
     {
         // SceneManager.LoadScene("GameScene");
+        if(SceneManager.GetActiveScene().buildIndex == 3)
+        {
+            SceneManager.LoadScene(2);
+        }
+        else
+        {
+            SceneManager.LoadScene(2);
+        }
     }
 
     public void MainMenu()

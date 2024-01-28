@@ -102,7 +102,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.528125
+  m_Radius: 0.8847318
 --- !u!50 &8043684386853691413
 Rigidbody2D:
   serializedVersion: 4
@@ -136,5 +136,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85f95b616aaac4e4bb538a4ba72f8a7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  launchingForce: 5
+  launchingForce: 8
+  damage: 1
   speedDuration: 6
