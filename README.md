@@ -4,7 +4,6 @@
 
 Welcome to Fluffy Fury, a video game developed during the Malaga Jam 17 for the Global Game Jam. Our team of five came together for a weekend of creativity, collaboration, and, most importantly, laughter.
 
-![LaughBattle Logo](link_to_logo.png)
 
 ### Table of Contents
 - [Game Concept](#game-concept)
@@ -59,7 +58,7 @@ It was developed over a weekend using the Unity game engine, with C# as the prim
 ## Team Members
 
 - **Developer and 2D Artist:** [Icarboni](https://github.com/icarboni) 🎨
-- **Developer and Audiovisual artist:** [Luisgb98](https://github.com/Luisgb98)) 🔊
+- **Developer and Audiovisual artist:** [Luisgb98](https://github.com/Luisgb98) 🔊
 - **Developer:** [ItzMrJerry](https://github.com/ItzMrJerry) 👨‍💻
 - **Developer:** [Zedjukez](https://github.com/Zedjukez) 👨‍💻
 - **Developer:** [Anamaq](https://github.com/Anamarq) 👨‍💻
