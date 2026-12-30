@@ -13,14 +13,16 @@ public class JoinController : MonoBehaviour
         jController = GetComponent<JoinController>();
     }
 
-    private void OnTriggerStay(Collider other)
+    // Key presses are only reliable in Update: OnTriggerStay runs on physics steps and misses some of them.
+    private void Update()
     {
         inside();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        // Trigger messages still arrive when the script is disabled, and each root can only be used once.
+        if (enabled && other.CompareTag("Player"))
         {
             canIn = true;
             text.SetActive(true);
@@ -30,7 +32,7 @@ public class JoinController : MonoBehaviour
     {
         if (other.CompareTag("Player")) 
         { 
-            canIn = true;
+            canIn = false;
             text.SetActive(false);
         }
     }
@@ -39,6 +41,7 @@ public class JoinController : MonoBehaviour
     {
         if (canIn && Input.GetKeyDown(KeyCode.E))
         {
+            canIn = false;
             rails.GetComponentInChildren<RailController>().enabled = true;
             text.SetActive(false);
             jController.enabled = false;
