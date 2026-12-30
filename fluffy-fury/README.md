@@ -44,7 +44,7 @@ Unity 2021.3.18f1, C# and Unity's Input System.
 ## Open the project
 
 1. Install Unity **2021.3.18f1** from Unity Hub.
-2. Add the folder `MalagaJam17/Malaga Gamejam - Make me laugh` as a project.
+2. Add the folder `fluffy-fury/Malaga Gamejam - Make me laugh` as a project.
 3. Open `Assets/Scenes/MenuScene.unity` and press Play.
 
 ## Team
