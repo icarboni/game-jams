@@ -90,4 +90,8 @@ public class GameManager : MonoBehaviour
 
     public void ChangeScene(int _id) => SceneManager.LoadScene(_id);
 
+    // Used by the buttons in DeathScene.
+    public void Restart() => ChangeScene(gameScene);
+    public void MainMenu() => ChangeScene(0);
+
 }
