@@ -106,7 +106,19 @@ public class PlayerHealth : MonoBehaviour{
         deadPlayer = true;
         //OnDeath?.Invoke();
         fadeIn.SetTrigger("FadeIn");
+        StopPlayer();
 
+    }
+
+    // Stops the controls so the player can't keep walking or jumping behind the death screen.
+    void StopPlayer() {
+        PlayerMovement movement = GetComponent<PlayerMovement>();
+        if (movement == null)
+            return;
+
+        movement.enabled = false;
+        movement.playerRB.velocity = new Vector3(0, movement.playerRB.velocity.y, 0);
+        movement.anim.SetFloat("Speed", 0);
     }
 
     IEnumerator UpdateHealthUI() {

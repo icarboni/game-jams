@@ -37,9 +37,15 @@ public class JoinController : MonoBehaviour
         }
     }
 
+    private bool PlayerCanMove()
+    {
+        Transform player = rails.GetComponentInChildren<RailController>().pTransform;
+        return player.GetComponent<PlayerMovement>().enabled;
+    }
+
     private void inside() 
     {
-        if (canIn && Input.GetKeyDown(KeyCode.E))
+        if (canIn && Input.GetKeyDown(KeyCode.E) && PlayerCanMove())
         {
             canIn = false;
             rails.GetComponentInChildren<RailController>().enabled = true;
