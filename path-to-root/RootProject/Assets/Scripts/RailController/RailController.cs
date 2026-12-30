@@ -14,6 +14,9 @@ public class RailController : MonoBehaviour
     public float speed = 5;
     public bool canDecide = false;
     public GameObject buttoms;
+
+    // Rail that is moving the player right now.
+    private static RailController current;
     private void Awake()
     {
         
@@ -22,6 +25,7 @@ public class RailController : MonoBehaviour
     {
         count = 0;
         rail = this;
+        current = this;
         pObject[0].SetActive(false);
         pObject[1].SetActive(true);
         Camera.main.GetComponent<CameraController>().offSet = new Vector3(0, -2, -10);
@@ -67,6 +71,16 @@ public class RailController : MonoBehaviour
 
     public void ActiveButtons(int _index) 
     {
+        // Several forks share the same buttons, which always call the first one: pass the choice to the active rail.
+        if (current != null && current != this)
+        {
+            current.ActiveButtons(_index);
+            return;
+        }
+
+        if (!enabled || _index >= nextRail.Length)
+            return;
+
         nextRail[_index].enabled = true;
         rail.enabled = false;
         buttoms.SetActive(false);
